@@ -29986,6 +29986,10 @@ window.JF = window.JF || {};
         [
           "2026-12-16",
           3.62
+        ],
+        [
+          "2026-12-17",
+          3.62
         ]
       ],
       "shinhan_cofix_balance": [
@@ -46624,6 +46628,10 @@ window.JF = window.JF || {};
         [
           "2026-12-16",
           3.26
+        ],
+        [
+          "2026-12-17",
+          3.26
         ]
       ],
       "scfirst_6m": [
@@ -50294,6 +50302,10 @@ window.JF = window.JF || {};
         [
           "2026-12-16",
           3.98
+        ],
+        [
+          "2026-12-17",
+          3.97
         ]
       ],
       "scfirst_5y": [
@@ -68584,6 +68596,10 @@ window.JF = window.JF || {};
         [
           "2026-12-16",
           4.03
+        ],
+        [
+          "2026-12-17",
+          4.01
         ]
       ],
       "scfirst_cofix_new": [
@@ -85226,6 +85242,10 @@ window.JF = window.JF || {};
         [
           "2026-12-16",
           3.62
+        ],
+        [
+          "2026-12-17",
+          3.62
         ]
       ],
       "scfirst_cofix_balance": [
@@ -101864,6 +101884,10 @@ window.JF = window.JF || {};
         [
           "2026-12-16",
           3.26
+        ],
+        [
+          "2026-12-17",
+          3.26
         ]
       ],
       "scfirst_cofix_new_balance": [
@@ -109186,6 +109210,10 @@ window.JF = window.JF || {};
         [
           "2026-12-16",
           2.93
+        ],
+        [
+          "2026-12-17",
+          2.93
         ]
       ],
       "bok_base": [
@@ -109443,31 +109471,31 @@ window.JF = window.JF || {};
       },
       "shinhan_cofix_new": {
         "source": "SC제일은행 API(COFIX 신규취급액기준, 전국은행연합회 공시와 교차검증 일치)",
-        "asOf": "2026-12-16"
+        "asOf": "2026-12-17"
       },
       "shinhan_cofix_balance": {
         "source": "SC제일은행 API(COFIX 잔액기준, 전국은행연합회 공시와 교차검증 일치)",
-        "asOf": "2026-12-16"
+        "asOf": "2026-12-17"
       },
       "scfirst_6m": {
         "source": "SC제일은행 여신기준금리 API",
-        "asOf": "2026-12-16"
+        "asOf": "2026-12-17"
       },
       "scfirst_5y": {
         "source": "SC제일은행 여신기준금리 API",
-        "asOf": "2026-12-16"
+        "asOf": "2026-12-17"
       },
       "scfirst_cofix_new": {
         "source": "SC제일은행 여신기준금리 API(COFIX 신규취급액기준)",
-        "asOf": "2026-12-16"
+        "asOf": "2026-12-17"
       },
       "scfirst_cofix_balance": {
         "source": "SC제일은행 여신기준금리 API(COFIX 잔액기준)",
-        "asOf": "2026-12-16"
+        "asOf": "2026-12-17"
       },
       "scfirst_cofix_new_balance": {
         "source": "SC제일은행 여신기준금리 API(COFIX New잔액기준)",
-        "asOf": "2026-12-16"
+        "asOf": "2026-12-17"
       },
       "bok_base": {
         "source": "한국은행 기준금리 추이(수동 갱신 버튼)",
