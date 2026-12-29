@@ -7,6 +7,7 @@ name: Update loan base rate
 # 단, SC 조회는 3회 재시도(간격 20초)하고, 그래도 응답이 비정상이면 KST 토·일요일에만
 # ::warning:: 후 정상 종료한다(주말엔 새 공시가 없어 잃는 데이터가 없음 — 2026-11-22,
 # 12-06, 12-26 주말 실패 오탐 방지). 평일 하드 실패는 유지한다.
+# 자정 넘김 지연 실행으로 BASE_DT가 공시 전 날짜가 되면 하루 전 날짜로 한 번 더 조회한다(2026-12-29 새벽 실패 방지).
 # 신한 스크래핑(Playwright, WebSquare)은 SC curl보다 훨씬 깨지기 쉬워서(봇 탐지/셀렉터 변경 등)
 # 일부러 continue-on-error: 신한 3개 스텝이 실패해도 SC 5개 시리즈 + 레거시 rate.json은 계속
 # 갱신된다(architect review MEDIUM-2 반영 — 이전 버전은 신한 실패 시 전체가 죽어 헤더 배지/
@@ -68,6 +69,22 @@ jobs:
             echo "SC 조회 $attempt/3 응답 비정상"
             if [ "$attempt" -lt 3 ]; then sleep 20; fi
           done
+
+          if [ "$ok" != "true" ]; then
+            # 자정 넘김 지연 실행이면 BASE_DT가 아직 공시 전 날짜라 실패할 수 있음 — 하루 전으로 한 번 더 조회
+            PREV_DT="$(date -u -d '+9 hours -1 day' +%Y%m%d)"
+            echo "BASE_DT 하루 전($PREV_DT)으로 재조회"
+            curl -sS -m 60 -A "$UA" \
+              -H 'Content-Type: application/json; charset=UTF-8' \
+              -H 'X-Requested-With: XMLHttpRequest' \
+              -H 'Referer: https://www.standardchartered.co.kr/np/kr/pl/et/StandardInterestRateP.jsp' \
+              -X POST 'https://www.standardchartered.co.kr/np/kr/pl/et/selectLoanBaseRate' \
+              --data "{\"serviceID\":\"HP_FP_PL_LoanBaseRate.selectLoanBaseRate\",\"task\":\"com.scfirstbank.web.fp.pl.task.HP_FP_PL_LoanBaseRateTask\",\"action\":\"selectLoanBaseRate\",\"BASE_DT\":\"$PREV_DT\",\"START_DATE\":\"\",\"END_DATE\":\"\"}" \
+              -o sc_response.json || true
+            if jq -e '.vector[0].LOAN_BASE.FNANCL_BOND_6_MH_EXPIRE' sc_response.json >/dev/null 2>&1; then
+              ok=true
+            fi
+          fi
 
           if [ "$ok" != "true" ]; then
             DOW="$(date -u -d '+9 hours' +%u)"   # KST 요일(1=월 … 6=토, 7=일)
